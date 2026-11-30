@@ -5,6 +5,7 @@ A simple calculator web app built with plain HTML, CSS, and JavaScript.
 <p align="center">
   <img src="images/screenshot.png" alt="Calculator screenshot" width="300">
 </p>
+
 ## Overview
 The calculator does basic arithmetic in the browser. It has no build step and no dependencies. Open `index.html` and it works.
 
@@ -28,7 +29,6 @@ The calculator does basic arithmetic in the browser. It has no build step and no
 ├── script.js      # Button handling and expression evaluator
 ├── images/
 │   └── screenshot.png
-├── LICENSE
 └── README.md
 ```
 
