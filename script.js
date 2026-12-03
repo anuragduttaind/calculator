@@ -1,8 +1,3 @@
-let input = document.getElementById('inputBox');
-let buttons = document.querySelectorAll('button');
-
-let string = "";
-
 // Split the expression into numbers and operators.
 // Returns null if the expression has an invalid character or number.
 function tokenize(expr) {
@@ -85,30 +80,60 @@ function evaluate(expr) {
     return parseFloat(value.toPrecision(12));
 }
 
-let arr = Array.from(buttons);
-arr.forEach(button => {
-    button.addEventListener('click', (e) => {
-        if (e.target.innerHTML == '=') {
-            let result = evaluate(string);
-            if (result == null) {
-                string = "";
-                input.value = "Error";
-            } else {
-                string = String(result);
-                input.value = string;
-            }
-        }
-        else if (e.target.innerHTML == 'AC') {
+// Handle one key: a button label such as "7", "+", "=", "AC" or "DEL"
+function press(key) {
+    if (key == '=') {
+        let result = evaluate(string);
+        if (result == null) {
             string = "";
+            input.value = "Error";
+        } else {
+            string = String(result);
             input.value = string;
         }
-        else if (e.target.innerHTML == 'DEL') {
-            string = string.substring(0, string.length - 1);
-            input.value = string;
+    }
+    else if (key == 'AC') {
+        string = "";
+        input.value = string;
+    }
+    else if (key == 'DEL') {
+        string = string.substring(0, string.length - 1);
+        input.value = string;
+    }
+    else {
+        string += key;
+        input.value = string;
+    }
+}
+
+// Map keyboard keys to button labels
+function keyToButton(key) {
+    if ('0123456789.+-*/%'.includes(key)) return key;
+    if (key == 'Enter' || key == '=') return '=';
+    if (key == 'Backspace') return 'DEL';
+    if (key == 'Escape' || key == 'Delete') return 'AC';
+    return null;
+}
+
+let input;
+let string = "";
+
+// Browser only: connect the buttons and the keyboard
+if (typeof document != 'undefined') {
+    input = document.getElementById('inputBox');
+    document.querySelectorAll('button').forEach(button => {
+        button.addEventListener('click', () => press(button.textContent));
+    });
+    document.addEventListener('keydown', (e) => {
+        let key = keyToButton(e.key);
+        if (key != null) {
+            e.preventDefault();
+            press(key);
         }
-        else {
-            string += e.target.innerHTML;
-            input.value = string;
-        }
-    })
-})
+    });
+}
+
+// Node only: export the functions for the tests
+if (typeof module != 'undefined') {
+    module.exports = { tokenize, evaluate, keyToButton };
+}
